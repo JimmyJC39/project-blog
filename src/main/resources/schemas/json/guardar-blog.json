@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "type": "object",
+  "properties": {
+    "titulo": {
+      "type": "string",
+      "minLength": 2
+    },
+    "tema": {
+      "type": "string",
+      "minLength": 2
+    },
+    "contenido": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "tipo": {
+            "type": "string"
+          },
+          "valor": {
+            "type": "string",
+            "minLength": 2
+          }
+        },
+        "required": ["tipo", "valor"]
+      }
+    },
+    "periodicidad": {
+      "type": "string",
+      "enum": ["DIARIA", "SEMANAL", "MENSUAL"]
+    },
+    "autorId": {
+      "type": "integer",
+      "minimum": 1
+    },
+    "permiteComentarios": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "titulo",
+    "tema",
+    "contenido",
+    "periodicidad",
+    "autorId",
+    "permiteComentarios"
+  ],
+  "additionalProperties": true
+}
